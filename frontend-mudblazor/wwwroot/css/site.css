@@ -1,0 +1,34 @@
+html, body {
+    font-family: 'Roboto', 'Helvetica', 'Arial', sans-serif;
+}
+
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHZpZXdCb3g9IjAgMCA1NiA0OSIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTIwLjQxIDI0LjQxTDEzLjgyIDE3LjgyTDIwLjQxIDExLjIzTDIwLjQxIDI0LjQxWiIgZmlsbD0iI0Y1NTU1NSIvPgo8cGF0aCBkPSJNMzUuNTkgMjQuNDFMMzUuNTkgMTEuMjNMMjkuMDAgMTcuODJMMzUuNTkgMjQuNDFaIiBmaWxsPSIjRjU1NTU1Ii8+CjxwYXRoIGQ9Ik0yOCAxOC41TDI4IDMwLjVMMjggMzAuNUwyOCAxOC41WiIgZmlsbD0iI0Y1NTU1NSIvPgo8cGF0aCBkPSJNMjggMTAuNUMyOCA5LjEyIDI5LjEyIDggMzAuNSA4QzMxLjg4IDggMzMgOS4xMiAzMyAxMC41TDMzIDM3LjVDMzMgMzguODggMzEuODggNDAgMzAuNSA0MEMyOS4xMiA0MCAyOCAzOC44OCAyOCAzNy41TDI4IDEwLjVaIiBmaWxsPSIjRjU1NTU1Ii8+CjxwYXRoIGQ9Ik0yOCA0MkMyOCA0My4xMiAyOS4xMiA0NCAzMC41IDQ0QzMxLjg4IDQ0IDMzIDQzLjEyIDMzIDQyQzMzIDQwLjg4IDMxLjg4IDQwIDMwLjUgNDBDMjkuMTIgNDAgMjggNDAuODggMjggNDJaIiBmaWxsPSIjRjU1NTU1Ii8+Cjwvc3ZnPg==) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "Произошла ошибка";
+    }
+
+

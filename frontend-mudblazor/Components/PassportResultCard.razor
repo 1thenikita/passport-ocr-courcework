@@ -1,0 +1,55 @@
+@using MudBlazor
+
+<MudPaper Elevation="2" Class="pa-4 mb-4">
+    <MudText Typo="Typo.h5" Class="mb-4">Распознанные данные</MudText>
+
+    <MudGrid>
+        <MudItem xs="12">
+            <MudTextField Label="ФИО" Value="@Result.FullName" ReadOnly="true" Variant="Variant.Outlined" />
+        </MudItem>
+        
+        <MudItem xs="6">
+            <MudTextField Label="Серия" Value="@Result.Series" ReadOnly="true" Variant="Variant.Outlined" />
+        </MudItem>
+        
+        <MudItem xs="6">
+            <MudTextField Label="Номер" Value="@Result.Number" ReadOnly="true" Variant="Variant.Outlined" />
+        </MudItem>
+        
+        <MudItem xs="12">
+            <MudTextField Label="Дата рождения" Value="@Result.BirthDate" ReadOnly="true" Variant="Variant.Outlined" />
+        </MudItem>
+        
+        <MudItem xs="12">
+            <MudTextField Label="Код подразделения" Value="@Result.DivisionCode" ReadOnly="true" Variant="Variant.Outlined" />
+        </MudItem>
+        
+        <MudItem xs="12">
+            <MudTextField Label="Дата выдачи" Value="@Result.IssueDate" ReadOnly="true" Variant="Variant.Outlined" />
+        </MudItem>
+        
+        <MudItem xs="12">
+            <MudTextField Label="Кем выдан" Value="@Result.IssuedBy" ReadOnly="true" Variant="Variant.Outlined" Lines="2" />
+        </MudItem>
+        
+        @if (!string.IsNullOrEmpty(Result.RegistrationAddress))
+        {
+            <MudItem xs="12">
+                <MudTextField Label="Адрес регистрации" Value="@Result.RegistrationAddress" ReadOnly="true" Variant="Variant.Outlined" Lines="3" />
+            </MudItem>
+        }
+
+        @if (Result.Confidence.HasValue)
+        {
+            <MudItem xs="12">
+                <MudProgressLinear Color="Color.Success" Value="@(Result.Confidence.Value * 100)" Class="mt-2" />
+                <MudText Typo="Typo.caption">Уверенность: @($"{Result.Confidence.Value:P2}")</MudText>
+            </MudItem>
+        }
+    </MudGrid>
+</MudPaper>
+
+@code {
+    [Parameter]
+    public PassportResult Result { get; set; } = new();
+}

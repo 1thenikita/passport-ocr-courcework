@@ -1,0 +1,76 @@
+@using MudBlazor
+@inject HttpClient Http
+@inject ISnackbar Snackbar
+
+<MudFileUpload T="IBrowserFile" Accept="image/*" OnFilesChanged="HandleFileSelected">
+    <ButtonTemplate>
+        <MudButton HtmlTag="label" Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.CloudUpload" for="@context">
+            Выбрать файл
+        </MudButton>
+    </ButtonTemplate>
+    <SelectedTemplate>
+        @if (context != null)
+        {
+            <MudChip Size="Size.Small" Color="Color.Success">@context.Name</MudChip>
+        }
+    </SelectedTemplate>
+</MudFileUpload>
+
+@if (uploading)
+{
+    <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mt-4" />
+    <MudText Class="mt-2">Загрузка и обработка...</MudText>
+}
+
+@code {
+    [Parameter]
+    public EventCallback<string> OnUploadComplete { get; set; }
+
+    private bool uploading = false;
+    private readonly string apiUrl = "http://localhost:8000/api/v1/ocr/process";
+
+    private async Task HandleFileSelected(IBrowserFile file)
+    {
+        if (file == null) return;
+
+        uploading = true;
+        try
+        {
+            using var content = new MultipartFormDataContent();
+            using var fileStream = file.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024);
+            using var streamContent = new StreamContent(fileStream);
+            streamContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+            content.Add(streamContent, "file", file.Name);
+
+            var response = await Http.PostAsync(apiUrl, content);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var result = await response.Content.ReadFromJsonAsync<UploadResult>();
+                if (result != null && !string.IsNullOrEmpty(result.Id))
+                {
+                    Snackbar.Add("Документ успешно обработан!", Severity.Success);
+                    await OnUploadComplete.InvokeAsync(result.Id);
+                }
+            }
+            else
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                Snackbar.Add($"Ошибка: {error}", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Ошибка загрузки: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            uploading = false;
+        }
+    }
+
+    private class UploadResult
+    {
+        public string Id { get; set; } = string.Empty;
+    }
+}

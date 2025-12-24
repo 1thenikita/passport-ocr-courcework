@@ -1,0 +1,81 @@
+@page "/result/{Id}"
+@using MudBlazor
+@inject NavigationManager NavigationManager
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    @if (loading)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mb-4" />
+        <MudText>Загрузка результата...</MudText>
+    }
+    else if (result == null)
+    {
+        <MudAlert Severity="Severity.Error">Результат не найден</MudAlert>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-4" OnClick="GoHome">
+            Вернуться на главную
+        </MudButton>
+    }
+    else
+    {
+        <PassportResultCard Result="result" />
+        
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-4" OnClick="GoHome">
+            Обработать другой документ
+        </MudButton>
+    }
+</MudContainer>
+
+@code {
+    [Parameter]
+    public string Id { get; set; } = string.Empty;
+
+    private PassportResult? result;
+    private bool loading = true;
+    private readonly HttpClient httpClient = new() { BaseAddress = new Uri("http://localhost:8000") };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadResult();
+    }
+
+    private async Task LoadResult()
+    {
+        try
+        {
+            loading = true;
+            var response = await httpClient.GetAsync($"/api/v1/ocr/result/{Id}");
+            
+            if (response.IsSuccessStatusCode)
+            {
+                result = await response.Content.ReadFromJsonAsync<PassportResult>();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Ошибка загрузки: {ex.Message}");
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void GoHome()
+    {
+        NavigationManager.NavigateTo("/");
+    }
+
+    public class PassportResult
+    {
+        public string Id { get; set; } = string.Empty;
+        public string? FullName { get; set; }
+        public string? Series { get; set; }
+        public string? Number { get; set; }
+        public string? BirthDate { get; set; }
+        public string? DivisionCode { get; set; }
+        public string? IssueDate { get; set; }
+        public string? IssuedBy { get; set; }
+        public string? RegistrationAddress { get; set; }
+        public double? Confidence { get; set; }
+    }
+}

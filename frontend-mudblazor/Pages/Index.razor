@@ -1,0 +1,25 @@
+@page "/"
+@using MudBlazor
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h4" Class="mb-4">Распознавание паспортных данных РФ</MudText>
+        <MudText Typo="Typo.body1" Class="mb-6" Color="Color.Secondary">
+            Загрузите изображение паспорта для автоматического распознавания данных
+        </MudText>
+
+        <UploadComponent OnUploadComplete="HandleUploadComplete" />
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private void HandleUploadComplete(string resultId)
+    {
+        if (!string.IsNullOrEmpty(resultId))
+        {
+            NavigationManager.NavigateTo($"/result/{resultId}");
+        }
+    }
+}

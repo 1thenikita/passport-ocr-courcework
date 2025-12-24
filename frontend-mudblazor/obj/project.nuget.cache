@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "dgSpecHash": "b+Mc+azlPhI=",
+  "success": true,
+  "projectFilePath": "/Users/nlk81/Developer/Projects/ML-Course/passport-ocr-coursework/frontend-mudblazor/PassportOcrMudBlazor.csproj",
+  "expectedPackageFiles": [
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.authorization/8.0.6/microsoft.aspnetcore.authorization.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.components/8.0.6/microsoft.aspnetcore.components.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.components.analyzers/8.0.6/microsoft.aspnetcore.components.analyzers.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.components.forms/8.0.6/microsoft.aspnetcore.components.forms.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.components.web/8.0.6/microsoft.aspnetcore.components.web.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.metadata/8.0.6/microsoft.aspnetcore.metadata.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.dependencyinjection/8.0.0/microsoft.extensions.dependencyinjection.8.0.0.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.dependencyinjection.abstractions/8.0.1/microsoft.extensions.dependencyinjection.abstractions.8.0.1.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.localization/8.0.6/microsoft.extensions.localization.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.localization.abstractions/8.0.6/microsoft.extensions.localization.abstractions.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.logging.abstractions/8.0.1/microsoft.extensions.logging.abstractions.8.0.1.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.options/8.0.2/microsoft.extensions.options.8.0.2.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.extensions.primitives/8.0.0/microsoft.extensions.primitives.8.0.0.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.jsinterop/8.0.6/microsoft.jsinterop.8.0.6.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/mudblazor/7.3.0/mudblazor.7.3.0.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/system.io.pipelines/8.0.0/system.io.pipelines.8.0.0.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.netcore.app.ref/8.0.11/microsoft.netcore.app.ref.8.0.11.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.11/microsoft.aspnetcore.app.ref.8.0.11.nupkg.sha512",
+    "/Users/nlk81/.nuget/packages/microsoft.netcore.app.host.osx-arm64/8.0.11/microsoft.netcore.app.host.osx-arm64.8.0.11.nupkg.sha512"
+  ],
+  "logs": []
+}
