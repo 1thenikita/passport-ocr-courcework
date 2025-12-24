@@ -1,0 +1,64 @@
+# Файлы и папки, которые НЕ нужно включать в архив
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+*.egg-info/
+dist/
+build/
+
+# Node.js
+node_modules/
+.npm
+.pnpm-store
+.next/
+.nuxt/
+.output/
+dist/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Git
+.git/
+.gitignore
+
+# Docker
+*.log
+
+# Результаты и временные файлы
+backend/results/*.json
+backend/models/easyocr/
+backend/models/crnn/*.pth
+backend/models/unet/*.pth
+*.pth
+*.h5
+*.hdf5
+
+# Синтетический датасет (изображения)
+synthetic-dataset/*.png
+synthetic-dataset/*.jpg
+synthetic-dataset/images/
+synthetic-dataset/masks/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Системные
+Thumbs.db
+.DS_Store
+
+
