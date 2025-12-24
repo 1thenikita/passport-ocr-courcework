@@ -1,0 +1,48 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        - API_PORT=8001
+    container_name: passport-ocr-backend
+    ports:
+      - "8001:8001"
+    volumes:
+      - ./backend/results:/app/results
+      - ./backend/models:/app/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - API_HOST=0.0.0.0
+      - API_PORT=8001
+      - ENABLE_GPU=true
+      - ENABLE_PADDLE_OCR=false  # На Mac M1 лучше отключить (MPS не поддерживается)
+      - ENABLE_CRNN=false  # Включить CRNN после обучения модели
+      - ENABLE_UNET=false  # Включить U-Net сегментацию после обучения моделей
+    # Для Mac M1/M2 GPU используется через Metal Performance Shaders (MPS)
+    # Docker на Mac автоматически использует GPU через Rosetta/ARM64
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend-nuxt:
+    build:
+      context: ./frontend-nuxt
+      dockerfile: Dockerfile
+    container_name: passport-ocr-frontend-nuxt
+    ports:
+      - "3000:3000"
+    environment:
+      - NUXT_PUBLIC_API_URL=http://localhost:8001
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+networks:
+  default:
+    name: passport-ocr-network
+
+
