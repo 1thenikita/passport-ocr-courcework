@@ -1,0 +1,25 @@
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.30.5
+python-multipart==0.0.9
+pydantic==2.9.0
+
+# OCR libraries
+easyocr==1.7.1
+paddleocr==2.8.1
+
+# Image processing
+opencv-python-headless==4.10.0.84
+Pillow==10.4.0
+numpy==1.26.4
+
+# Machine learning (with MPS support for Mac M1/M2)
+# Для Mac M1/M2 используйте torch с поддержкой MPS
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Utilities
+jinja2==3.1.4
+python-dotenv==1.0.1
+faker==19.13.0
+
